@@ -21,15 +21,18 @@ class EnvSettingsOptions(Enum):
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_file=".env", case_sensitive=False, extra="ignore"
+        env_file=BASE_DIR / ".env",
+        case_sensitive=False,
+        extra="ignore",
     )
 
-    # Project Configuration
     ENV_SETTING: EnvSettingsOptions = Field(
-        "production", examples=["production", "staging", "dev"]
+        EnvSettingsOptions.production,
+        examples=["production", "staging", "dev"],
     )
-    # Example "postgresql+psycopg://username:password@localhost:5432/db_name"
-    PG_DSN: str = Field()
+
+    PG_DSN: str
+
 
 
 settings = Settings()
